@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tech world signup</title>
+    <style>
+        .container{
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .main{
+            background-color: #e7e0e06e;
+            height: 400px;
+            width: 500px;
+            padding: 25px;
+            box-shadow:5px 10px rgba(0, 0, 0, 0.3),
+            7px 12px rgba(0, 0, 0, 0.2),
+            9px 14px rgba(0, 0, 0, 0.1);
+            border-radius: 1rem;
+        }
+        input{
+            padding:5px 10px ;
+            font-size: 20px;
+            width: 475px;
+            border-radius: 1rem;
+            border: none;
+            background-color: rgb(211, 209, 209);
+        }
+        .lab{
+            text-align: left;
+            font-size: 20px;
+        }
+        .signup{
+            padding: 5px;
+            border-radius: .8rem;
+            width: 200px;
+            font-size: 20px;
+            background-color: yellow;
+            border: none;
+            margin-top: 50px;
+            margin-left: 150px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <div class="main">
+        <h1>welcome to Tech World</h1>
+        <form>
+            <label class="lab" >Username :</label><br>
+            <input class="user" type="text" placeholder="enter username"><br>
+            <label class="lab">Email :</label><br>
+            <input class="email" type="email" placeholder="enter your email"><br>
+            <label class="lab">Password :</label><br>
+            <input class="pass" type="password"><br>
+            <span>already registered <a href="logintw.html">login</a></span><br>
+            <button class="signup">signup</button>
+        </form>
+    </div>
+    </div>
+   
+    <script>
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyDx5qJro8QWwcn-7ZbR30srVPijKZq1Hgg",
+  authDomain: "tech-world-29874.firebaseapp.com",
+  databaseURL: "https://tech-world-29874-default-rtdb.firebaseio.com",
+  projectId: "tech-world-29874",
+  storageBucket: "tech-world-29874.firebasestorage.app",
+  messagingSenderId: "884948410678",
+  appId: "1:884948410678:web:951a348a762ffc31ac1397",
+  measurementId: "G-LXSJF9LENB"
+};
+     // Firebase initialize
+  firebase.initializeApp(firebaseConfig);
+
+  // Form submit
+  document.getElementById("signupForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let name = document.getElementById("username").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("pass").value;
+
+    // Unique ID create karega
+    let userId = Date.now();
+
+    firebase.database().ref("users/" + userId).set({
+      name: username,
+      email: email,
+      password: pass
+    })
+    .then(() => {
+      alert("Signup Successful!");
+      document.getElementById("signupForm").reset();
+    })
+    .catch((error) => {
+      alert("Error: " + error);
+    });
+
+  });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login</title>
+<style>
+        .container{
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .main{
+            background-color: #e7e0e06e;
+            height: 400px;
+            width: 500px;
+            padding: 25px;
+            box-shadow:5px 10px rgba(0, 0, 0, 0.3),
+            7px 12px rgba(0, 0, 0, 0.2),
+            9px 14px rgba(0, 0, 0, 0.1);
+            border-radius: 1rem;
+        }
+        input{
+            padding:5px 10px ;
+            font-size: 20px;
+            width: 475px;
+            border-radius: 1rem;
+            border: none;
+            background-color: rgb(211, 209, 209);
+        }
+        .lab{
+            text-align: left;
+            font-size: 20px;
+        }
+        .signup{
+            padding: 5px;
+            border-radius: .8rem;
+            width: 200px;
+            font-size: 20px;
+            background-color: yellow;
+            border: none;
+            margin-top: 50px;
+            margin-left: 150px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <div class="main">
+        <h1>welcome to Tech World</h1>
+        <form action="sign.php" method="post">
+            <label class="lab">Email :</label><br>
+            <input type="email" placeholder="enter your email"><br>
+            <label class="lab">Password :</label><br>
+            <input type="password"><br>
+            <span>Don't have acount <a href="signuptw.html">signup</a></span><br>
+            <button class="signup">Login</button>
+        </form>
+    </div>
+    </div>
+</body>
+</html>
